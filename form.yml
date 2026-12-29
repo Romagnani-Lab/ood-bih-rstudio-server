@@ -80,14 +80,18 @@ attributes:
     value: "medium"
     help: |
       Select a partition with an appropriate wall time for your work.
-      CPU and memory limits vary by partition and active QoS usage.
+      One session runs on one node, so it cannot exceed that node's cores and memory:
+      CPU nodes have 32-96 cores and 115-376 GB, highmem nodes 80-96 cores and
+      691 GB - 3.9 TB, GPU nodes 64-192 cores and 345-976 GB. Most CPU nodes are at
+      the small end, so large requests queue for longer.
+      Per-user caps across all your jobs apply on top and vary by partition.
       Keep requests as small and short as practical to improve cluster fairness!
     options:
-      - [ "Standard (8h, up to 32 CPU / 199 GB)", "standard" ]
-      - [ "Debug (1h, up to 32 CPU / 199 GB)", "debug" ]
-      - [ "Short (4h, up to 32 CPU / 199 GB)", "short" ]
-      - [ "Medium (7d, up to 32 CPU / 199 GB)", "medium" ]
-      - [ "Long (14d, up to 32 CPU / 199 GB)", "long" ]
-      - [ "Critical (7d, up to 32 CPU / 199 GB)", "critical" ]
-      - [ "Highmem (14d, up to 64 CPU / 800 GB)", "highmem" ]
-      - [ "GPU (14d partition, up to 32 CPU / 199 GB)", "gpu" ]
+      - [ "Standard (8h)", "standard" ]
+      - [ "Debug (1h)", "debug" ]
+      - [ "Short (4h)", "short" ]
+      - [ "Medium (7d)", "medium" ]
+      - [ "Long (14d, max 64 CPU / 448 GB per user)", "long" ]
+      - [ "Critical (7d, arrange with hpc-helpdesk first)", "critical" ]
+      - [ "Highmem (14d, for jobs over ~350 GB)", "highmem" ]
+      - [ "GPU (7d, needs --gres; this app does not request one)", "gpu" ]
