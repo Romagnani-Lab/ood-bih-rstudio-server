@@ -2,7 +2,11 @@
 
 set -x
 
-<%- working_dir = '${PWD}' %>
+# The env dump below runs after `cd ${HOME}`, so capture the staging dir first:
+# a literal ${PWD} there would write the dump to ~/.env.
+SESSION_DIR="${PWD}"
+
+<%- working_dir = '${SESSION_DIR}' %>
 
 #
 # Start RStudio Server
